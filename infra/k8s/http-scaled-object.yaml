@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jolly-almeida-03b6a20b27-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-1fe66a-coll-4ed30a5531144d2ebf8d1b6ef2109894/ # e.g. /infallible-naveen-... jolly-almeida-03b6a20b27/
+  scaleTargetRef:
+    name: jolly-almeida-03b6a20b27-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jolly-almeida-03b6a20b27-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
